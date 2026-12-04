@@ -1,0 +1,11 @@
+{
+  "name": "ghost-desk",
+  "version": "1.0.0",
+  "description": "Retro USSD feature-phone simulator — GhostTel *123#",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.js tests/helper.test.js tests/menus.test.js",
+    "check-menus": "node scripts/check-menus.mjs"
+  },
+  "license": "MIT"
+}

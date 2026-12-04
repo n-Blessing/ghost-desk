@@ -1,0 +1,271 @@
+/* ============================================================
+   Ghost Desk — style.css
+   Retro Nokia-style green-on-black LCD feature phone
+   ============================================================ */
+
+/* ---- Custom properties ------------------------------------ */
+:root {
+  --clr-bg:        #0a0a0a;
+  --clr-body:      #1a1a1a;
+  --clr-shell:     #2b2b2b;
+  --clr-screen-bg: #0d1a0d;
+  --clr-green:     #39ff14;
+  --clr-green-dim: #1e8c09;
+  --clr-amber:     #ffb300;
+  --clr-success:   #00e676;
+  --clr-border:    #3a3a3a;
+  --clr-btn:       #222;
+  --clr-btn-hover: #333;
+  --clr-btn-send:  #145214;
+  --clr-btn-send-h:#1e7a1e;
+  --clr-btn-end:   #521414;
+  --clr-btn-end-h: #7a1e1e;
+  --clr-btn-dial:  #0d4a0d;
+  --clr-btn-dial-h:#1a7a1a;
+
+  --font-mono:     "Courier New", Courier, monospace;
+  --radius-phone:  2rem;
+  --radius-screen: 0.4rem;
+  --shadow-glow:   0 0 24px 4px rgba(57, 255, 20, 0.18);
+  --shadow-phone:  0 8px 40px rgba(0,0,0,0.7);
+}
+
+/* ---- Reset ------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Page ------------------------------------------------- */
+html, body {
+  height: 100%;
+  background: var(--clr-bg);
+  color: var(--clr-green);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+body {
+  padding: 1rem;
+}
+
+/* ---- Phone shell ----------------------------------------- */
+.phone {
+  position: relative;
+  width: 320px;
+  background: var(--clr-shell);
+  border-radius: var(--radius-phone);
+  padding: 1.5rem 1.25rem 2rem;
+  box-shadow: var(--shadow-phone), var(--shadow-glow);
+  border: 2px solid var(--clr-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---- Carrier / logo text ---------------------------------- */
+.phone__brand {
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--clr-green-dim);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* ---- LCD screen ------------------------------------------ */
+.screen-wrap {
+  position: relative;
+  background: var(--clr-screen-bg);
+  border-radius: var(--radius-screen);
+  border: 2px solid var(--clr-green-dim);
+  overflow: hidden;
+  min-height: 160px;
+  padding: 0.75rem 0.6rem;
+}
+
+/* Scanline overlay — decorative only */
+.screen-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,0.12) 3px,
+    rgba(0,0,0,0.12) 4px
+  );
+  pointer-events: none;
+}
+
+#lcd-output {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--clr-green);
+  position: relative;
+  z-index: 1;
+}
+
+#lcd-output.lcd--error {
+  color: var(--clr-amber);
+}
+
+#lcd-output.lcd--success {
+  color: var(--clr-success);
+}
+
+/* ---- Dial screen (pre-session) ---------------------------- */
+.dial-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.dial-code {
+  font-size: 1.4rem;
+  color: var(--clr-green);
+  letter-spacing: 0.1em;
+}
+
+.dial-hint {
+  font-size: 0.65rem;
+  color: var(--clr-green-dim);
+  text-align: center;
+}
+
+/* ---- Input row -------------------------------------------- */
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#text-input {
+  flex: 1;
+  background: #111;
+  color: var(--clr-green);
+  border: 1px solid var(--clr-green-dim);
+  border-radius: 0.3rem;
+  padding: 0.4rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  caret-color: var(--clr-green);
+  outline: none;
+}
+
+#text-input:focus {
+  border-color: var(--clr-green);
+  box-shadow: 0 0 0 2px rgba(57,255,20,0.3);
+}
+
+/* ---- Buttons --------------------------------------------- */
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid var(--clr-border);
+  border-radius: 0.3rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  color: var(--clr-green);
+  background: var(--clr-btn);
+  transition: background 0.15s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--clr-green);
+  outline-offset: 2px;
+}
+
+.btn--send {
+  background: var(--clr-btn-send);
+}
+
+.btn--end {
+  background: var(--clr-btn-end);
+}
+
+.btn--dial {
+  background: var(--clr-btn-dial);
+  font-size: 0.85rem;
+  padding: 0.5rem 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+/* Hover only for pointer devices */
+@media (hover: hover) {
+  .btn:hover { background: var(--clr-btn-hover); }
+  .btn--send:hover { background: var(--clr-btn-send-h); }
+  .btn--end:hover  { background: var(--clr-btn-end-h); }
+  .btn--dial:hover { background: var(--clr-btn-dial-h); }
+}
+
+/* ---- Control row ----------------------------------------- */
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---- PIN notice ------------------------------------------ */
+.pin-notice {
+  font-size: 0.65rem;
+  color: var(--clr-amber);
+  text-align: center;
+}
+
+/* ---- Footer hint ----------------------------------------- */
+.phone__footer {
+  font-size: 0.6rem;
+  color: var(--clr-green-dim);
+  text-align: center;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+/* ---- Utility --------------------------------------------- */
+[hidden] { display: none !important; }
+
+/* ---- Animations (only when motion is OK) ----------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Subtle glow pulse on the phone */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: var(--shadow-phone), 0 0 24px 4px rgba(57,255,20,0.18); }
+    50%       { box-shadow: var(--shadow-phone), 0 0 36px 8px rgba(57,255,20,0.32); }
+  }
+
+  .phone {
+    animation: glow-pulse 4s ease-in-out infinite;
+  }
+
+  /* LCD text fade-in on new render */
+  @keyframes lcd-appear {
+    from { opacity: 0.4; }
+    to   { opacity: 1; }
+  }
+
+  #lcd-output {
+    animation: lcd-appear 0.18s ease-out;
+  }
+
+  /* Cursor blink on input */
+  #text-input {
+    caret-animation: blink;
+  }
+}
+
+/* ---- Responsive ------------------------------------------ */
+@media (max-width: 360px) {
+  .phone {
+    width: 100%;
+    border-radius: 1.2rem;
+  }
+}
