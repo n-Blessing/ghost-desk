@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Validate menus on save",
+  "description": "When js/menu-data.js is edited, check every screen is 160 characters or fewer, keys are unique, both labels exist and goto targets are valid.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["js/menu-data.js"] },
+  "then": { "type": "askAgent", "prompt": "Run `node scripts/check-menus.mjs`. If validation fails, show the errors and fix js/menu-data.js until it passes." }
+}
